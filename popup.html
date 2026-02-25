@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UT Credit Abroad Assistant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .header {
+      background: #bf5700;
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .header p {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .longhorn {
+      font-size: 26px;
+    }
+
+    .body {
+      padding: 14px 16px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 110px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      resize: vertical;
+      background: white;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #bf5700;
+      box-shadow: 0 0 0 2px rgba(191,87,0,0.15);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 10px;
+      background: #bf5700;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-start:hover:not(:disabled) { background: #a04800; }
+    .btn-start:disabled { background: #ccc; cursor: not-allowed; }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 12px;
+      min-height: 38px;
+      display: none;
+    }
+
+    .status-box.visible { display: block; }
+
+    .status-label {
+      font-weight: 600;
+      color: #bf5700;
+      margin-bottom: 3px;
+    }
+
+    .status-text { color: #444; }
+
+    .progress-bar-wrap {
+      height: 4px;
+      background: #eee;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #bf5700;
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .results-section {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .results-section.visible { display: block; }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .results-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .btn-export {
+      font-size: 11px;
+      padding: 4px 10px;
+      background: white;
+      border: 1px solid #bf5700;
+      color: #bf5700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-export:hover { background: #fff5ef; }
+
+    .results-table-wrap {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #bf5700;
+      color: white;
+      padding: 7px 8px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) { background: #fafafa; }
+    tbody tr:hover { background: #fff5ef; }
+
+    tbody td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: top;
+    }
+
+    .match-count {
+      font-weight: 700;
+      color: #bf5700;
+      text-align: center;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .course-tag {
+      background: #fff0e6;
+      border: 1px solid #f0c0a0;
+      color: #8b3a00;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 10px;
+      font-family: monospace;
+    }
+
+    .no-results {
+      padding: 16px;
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .footer {
+      padding: 10px 16px;
+      font-size: 10px;
+      color: #aaa;
+      text-align: center;
+      border-top: 1px solid #eee;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="longhorn">🤘</div>
+    <div>
+      <h1>UT Credit Abroad Assistant</h1>
+      <p>Find universities with your required courses</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <label for="courseInput">Enter UT Course Codes</label>
+    <textarea id="courseInput" placeholder="BCH 339N&#10;BCH 370&#10;CH 310C&#10;One course per line..."></textarea>
+    <p class="hint">Enter one course code per line (e.g. BCH 339N). Make sure you are logged into MyCredit Abroad first.</p>
+
+    <button class="btn-start" id="startBtn">🔍 Start Search</button>
+
+    <div class="status-box" id="statusBox">
+      <div class="status-label" id="statusLabel">Searching...</div>
+      <div class="status-text" id="statusText">Initializing...</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="results-section" id="resultsSection">
+      <div class="results-header">
+        <span class="results-title" id="resultsTitle">Results</span>
+        <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+      </div>
+      <div class="results-table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th style="width:42%">University / Program</th>
+              <th style="width:13%; text-align:center">Matches</th>
+              <th>Courses Found</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Only shows "Approved" equivalents · Results may vary by semester</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
